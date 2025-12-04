@@ -1,0 +1,790 @@
+{
+  "resourceType": "Bundle",
+  "id": "cda7c6f74a7f4ec48d50df5b",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "https://madie.cms.gov/Patient/6c0167da-3f1b-431a-a569-22fa1990baeb",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "6c0167da-3f1b-431a-a569-22fa1990baeb",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-patient"
+          ]
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "urn:oid:2.16.840.1.113883.6.238",
+                  "code": "2028-9",
+                  "display": "Asian",
+                  "userSelected": true
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "Asian"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "urn:oid:2.16.840.1.113883.6.238",
+                  "code": "2186-5",
+                  "display": "Not Hispanic or Latino",
+                  "userSelected": true
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "Not Hispanic or Latino"
+              }
+            ]
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://madie.cms.gov/",
+            "value": "6c0167da-3f1b-431a-a569-22fa1990baeb"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "BothPathsPass",
+            "given": [
+              "MultiEnc"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "555-123-4567",
+            "use": "home"
+          },
+          {
+            "system": "email",
+            "value": "patient@example.com",
+            "use": "home"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1980-01-01",
+        "deceasedDateTime": "2099-12-31",
+        "address": [
+          {
+            "use": "home",
+            "type": "physical",
+            "line": [
+              "123 Main Street"
+            ],
+            "city": "Boston",
+            "state": "MA",
+            "postalCode": "02101",
+            "country": "USA"
+          }
+        ],
+        "maritalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+              "code": "M",
+              "display": "Married"
+            }
+          ]
+        },
+        "multipleBirthInteger": 2,
+        "contact": [
+          {
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+                    "code": "N",
+                    "display": "Next-of-Kin"
+                  }
+                ]
+              }
+            ],
+            "name": {
+              "family": "Contact",
+              "given": [
+                "Emergency"
+              ]
+            },
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "555-987-6543",
+                "use": "home"
+              }
+            ]
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "photo": [
+          {
+            "contentType": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+          }
+        ],
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/gp-001"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/managing-org-001"
+        },
+        "link": [
+          {
+            "other": {
+              "reference": "Patient/related-patient-001"
+            },
+            "type": "seealso"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/6c0167da-3f1b-431a-a569-22fa1990baeb"
+      }
+    },
+    {
+      "fullUrl": "https://madie.cms.gov/Encounter/a4fb2cb5-f3d0-4953-8512-4c8f07d6d233",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "a4fb2cb5-f3d0-4953-8512-4c8f07d6d233",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://madie.cms.gov/encounter-id",
+            "value": "a4fb2cb5-f3d0-4953-8512-4c8f07d6d233"
+          }
+        ],
+        "status": "finished",
+        "statusHistory": [
+          {
+            "status": "arrived",
+            "period": {
+              "start": "2022-01-05T08:00:00.000Z",
+              "end": "2022-01-05T08:00:00.000Z"
+            }
+          }
+        ],
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "classHistory": [
+          {
+            "class": {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "AMB",
+              "display": "ambulatory"
+            },
+            "period": {
+              "start": "2022-01-05T08:00:00.000Z",
+              "end": "2022-01-08T12:00:00.000Z"
+            }
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "32485007",
+                "display": "Hospital admission (procedure)"
+              }
+            ]
+          }
+        ],
+        "serviceType": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "394802001",
+              "display": "General medicine"
+            }
+          ]
+        },
+        "priority": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
+              "code": "R",
+              "display": "routine"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/6c0167da-3f1b-431a-a569-22fa1990baeb"
+        },
+        "period": {
+          "start": "2022-01-05T08:00:00.000Z",
+          "end": "2022-01-08T12:00:00.000Z"
+        },
+        "length": {
+          "value": 5,
+          "unit": "days",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "44054006",
+                "display": "Diabetes mellitus type 2"
+              }
+            ]
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/cond-a4fb2cb5"
+          }
+        ],
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/diag-a4fb2cb5"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "AD",
+                  "display": "Admission diagnosis"
+                }
+              ]
+            },
+            "rank": 1
+          }
+        ],
+        "account": [
+          {
+            "reference": "Account/acct-a4fb2cb5"
+          }
+        ],
+        "hospitalization": {
+          "dischargeDisposition": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+                "code": "home",
+                "display": "Home"
+              }
+            ]
+          }
+        },
+        "partOf": {
+          "reference": "Encounter/parent-a4fb2cb5"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/default-loc-a4fb2cb5"
+            },
+            "status": "active",
+            "physicalType": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                  "code": "ro",
+                  "display": "Room"
+                }
+              ]
+            },
+            "period": {
+              "start": "2022-01-05T08:00:00.000Z",
+              "end": "2022-01-08T12:00:00.000Z"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/a4fb2cb5-f3d0-4953-8512-4c8f07d6d233"
+      }
+    },
+    {
+      "fullUrl": "https://madie.cms.gov/Location/0b508874-d7e7-40bb-9734-e56724768064",
+      "resource": {
+        "resourceType": "Location",
+        "id": "0b508874-d7e7-40bb-9734-e56724768064",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-location"
+          ]
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/location-boundary-geojson",
+            "valueAttachment": {
+              "contentType": "application/geo+json"
+            }
+          }
+        ],
+        "status": "active",
+        "operationalStatus": {
+          "system": "http://terminology.hl7.org/CodeSystem/v2-0116",
+          "code": "O",
+          "display": "Occupied"
+        },
+        "name": "Medical Cardiac Critical Care",
+        "alias": [
+          "Main Unit",
+          "Primary Care Unit"
+        ],
+        "description": "Hospital location for patient care",
+        "mode": "instance",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
+                "code": "1028-0",
+                "display": "Medical Cardiac Critical Care"
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "555-123-4567",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "use": "work",
+          "type": "physical",
+          "line": [
+            "123 Hospital Drive"
+          ],
+          "city": "Boston",
+          "state": "MA",
+          "postalCode": "02101",
+          "country": "USA"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro",
+              "display": "Room"
+            }
+          ]
+        },
+        "position": {
+          "longitude": -71.0589,
+          "latitude": 42.3601
+        },
+        "managingOrganization": {
+          "reference": "Organization/hospital-org-123"
+        },
+        "partOf": {
+          "reference": "Location/parent-location-001"
+        },
+        "hoursOfOperation": [
+          {
+            "daysOfWeek": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "allDay": true
+          }
+        ],
+        "availabilityExceptions": "Closed on holidays",
+        "endpoint": [
+          {
+            "reference": "Endpoint/location-endpoint-001"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/0b508874-d7e7-40bb-9734-e56724768064"
+      }
+    },
+    {
+      "fullUrl": "https://madie.cms.gov/Encounter/3b012fcd-42f9-45fe-b167-f1425d509d2f",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "3b012fcd-42f9-45fe-b167-f1425d509d2f",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://madie.cms.gov/encounter-id",
+            "value": "3b012fcd-42f9-45fe-b167-f1425d509d2f"
+          }
+        ],
+        "status": "finished",
+        "statusHistory": [
+          {
+            "status": "arrived",
+            "period": {
+              "start": "2022-01-15T08:00:00.000Z",
+              "end": "2022-01-15T08:00:00.000Z"
+            }
+          }
+        ],
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "classHistory": [
+          {
+            "class": {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "AMB",
+              "display": "ambulatory"
+            },
+            "period": {
+              "start": "2022-01-15T08:00:00.000Z",
+              "end": "2022-01-20T12:00:00.000Z"
+            }
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "281036007",
+                "display": "Follow-up consultation (procedure)"
+              }
+            ]
+          }
+        ],
+        "serviceType": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "394802001",
+              "display": "General medicine"
+            }
+          ]
+        },
+        "priority": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
+              "code": "R",
+              "display": "routine"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/6c0167da-3f1b-431a-a569-22fa1990baeb"
+        },
+        "period": {
+          "start": "2022-01-15T08:00:00.000Z",
+          "end": "2022-01-20T12:00:00.000Z"
+        },
+        "length": {
+          "value": 5,
+          "unit": "days",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "44054006",
+                "display": "Diabetes mellitus type 2"
+              }
+            ]
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/cond-3b012fcd"
+          }
+        ],
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/diag-3b012fcd"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "AD",
+                  "display": "Admission diagnosis"
+                }
+              ]
+            },
+            "rank": 1
+          }
+        ],
+        "account": [
+          {
+            "reference": "Account/acct-3b012fcd"
+          }
+        ],
+        "hospitalization": {
+          "dischargeDisposition": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+                "code": "home",
+                "display": "Home"
+              }
+            ]
+          }
+        },
+        "partOf": {
+          "reference": "Encounter/parent-3b012fcd"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/0b508874-d7e7-40bb-9734-e56724768064"
+            },
+            "status": "active",
+            "physicalType": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                  "code": "ro",
+                  "display": "Room"
+                }
+              ]
+            },
+            "period": {
+              "start": "2022-01-15T08:00:00.000Z",
+              "end": "2022-01-20T12:00:00.000Z"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/3b012fcd-42f9-45fe-b167-f1425d509d2f"
+      }
+    },
+    {
+      "fullUrl": "https://madie.cms.gov/Coverage/f8104b39-4c53-4138-a167-f11fd893e5f2",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "f8104b39-4c53-4138-a167-f11fd893e5f2",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-coverage"
+          ]
+        },
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "HIP",
+              "display": "health insurance plan policy"
+            }
+          ]
+        },
+        "policyHolder": {
+          "reference": "Patient/aaca2272-406d-4d46-ac17-1c748c64a920"
+        },
+        "subscriber": {
+          "reference": "Patient/aaca2272-406d-4d46-ac17-1c748c64a920"
+        },
+        "subscriberId": "MBR-12345",
+        "beneficiary": {
+          "reference": "Patient/6c0167da-3f1b-431a-a569-22fa1990baeb"
+        },
+        "dependent": "01",
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "period": {
+          "start": "2022-01-01T00:00:00.000Z",
+          "end": "2022-12-31T23:59:59.000Z"
+        },
+        "payor": [
+          {
+            "reference": "Organization/payor-org-123"
+          }
+        ],
+        "class": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan",
+                  "display": "Plan"
+                }
+              ]
+            },
+            "value": "PLAN-001",
+            "name": "Premium Health Plan"
+          }
+        ],
+        "order": 1,
+        "network": "Preferred Provider Network",
+        "subrogation": true,
+        "contract": [
+          {
+            "reference": "Contract/contract-123"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/f8104b39-4c53-4138-a167-f11fd893e5f2"
+      }
+    },
+    {
+      "fullUrl": "https://madie.cms.gov/MeasureReport/a6a9bfd7-fab5-4eae-b097-a7fda72dd99a",
+      "resource": {
+        "resourceType": "MeasureReport",
+        "id": "a6a9bfd7-fab5-4eae-b097-a7fda72dd99a",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+          ]
+        },
+        "contained": [
+          {
+            "resourceType": "Parameters",
+            "id": "8de46538-c47c-42aa-8d75-796a19327c2f-parameters",
+            "parameter": [
+              {
+                "name": "subject",
+                "valueString": "6c0167da-3f1b-431a-a569-22fa1990baeb"
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+            "valueReference": {
+              "reference": "#8de46538-c47c-42aa-8d75-796a19327c2f-parameters"
+            }
+          },
+          {
+            "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+            "valueMarkdown": "Multiple encounters - one via each path"
+          }
+        ],
+        "modifierExtension": [
+          {
+            "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+            "valueBoolean": true
+          }
+        ],
+        "status": "complete",
+        "type": "individual",
+        "measure": "https://madie.cms.gov/Measure/ACHMeasureMing",
+        "period": {
+          "start": "2022-01-01",
+          "end": "2022-01-31"
+        },
+        "group": [
+          {
+            "id": "Group_1",
+            "population": [
+              {
+                "id": "InitialPopulation_1",
+                "code": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                      "code": "initial-population",
+                      "display": "Initial Population"
+                    }
+                  ]
+                },
+                "count": 2
+              }
+            ],
+            "measureScore": {
+              "value": 0.0
+            }
+          }
+        ],
+        "evaluatedResource": [
+          {
+            "reference": "Patient/6c0167da-3f1b-431a-a569-22fa1990baeb"
+          },
+          {
+            "reference": "Encounter/a4fb2cb5-f3d0-4953-8512-4c8f07d6d233"
+          },
+          {
+            "reference": "Location/0b508874-d7e7-40bb-9734-e56724768064"
+          },
+          {
+            "reference": "Encounter/3b012fcd-42f9-45fe-b167-f1425d509d2f"
+          },
+          {
+            "reference": "Coverage/f8104b39-4c53-4138-a167-f11fd893e5f2"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MeasureReport/a6a9bfd7-fab5-4eae-b097-a7fda72dd99a"
+      }
+    }
+  ]
+}
