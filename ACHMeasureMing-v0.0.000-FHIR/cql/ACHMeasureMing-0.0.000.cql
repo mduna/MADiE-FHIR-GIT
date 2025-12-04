@@ -1,4 +1,4 @@
-library ACHMeasureMing version '0.0.000'
+library AUQDMTestMeasureMD2 version '0.0.000'
 
 // Rebased to QI Core 6.0.0
 using QICore version '6.0.0'
@@ -405,7 +405,8 @@ define "SDE Medication Administration":
       dosage: MedAdministrations.dosage
     }
 
-define "SDE Medication Request":
+// SDE Medication Request - regular requests (doNotPerform is false or absent)
+define "SDE Medication Request Base":
   [MedicationRequest] MedRequests
     where exists(
       "Initial Population" IP
@@ -419,7 +420,7 @@ define "SDE Medication Request":
       intent: MedRequests.intent,
       category: MedRequests.category,
       priority: MedRequests.priority,
-      doNotPerform: MedRequests.doNotPerform,
+      //doNotPerform: MedRequests.doNotPerform,
       reported: MedRequests.reported,
       medication: MedRequests.medication,
       subject: MedRequests.subject,
@@ -434,6 +435,41 @@ define "SDE Medication Request":
       courseOfTherapyType: MedRequests.courseOfTherapyType,
       dosageInstruction: MedRequests.dosageInstruction
     }
+
+// SDE Medication Not Requested - negation requests (doNotPerform is true)
+define "SDE Medication Not Requested":
+  [MedicationNotRequested] MedNotRequests
+    where exists(
+      "Initial Population" IP
+        where MedNotRequests.authoredOn during IP.period
+    )
+    return {
+      id: MedNotRequests.id,
+      meta: MedNotRequests.meta,
+      status: MedNotRequests.status,
+      statusReason: MedNotRequests.statusReason,
+      intent: MedNotRequests.intent,
+      category: MedNotRequests.category,
+      priority: MedNotRequests.priority,
+      doNotPerform: MedNotRequests.doNotPerform,
+      reported: MedNotRequests.reported,
+      medication: MedNotRequests.medication,
+      subject: MedNotRequests.subject,
+      encounter: MedNotRequests.encounter,
+      authoredOn: MedNotRequests.authoredOn,
+      requester: MedNotRequests.requester,
+      recorder: MedNotRequests.recorder,
+      reasonCode: MedNotRequests.reasonCode,
+      reasonReference: MedNotRequests.reasonReference,
+      instantiatesCanonical: MedNotRequests.instantiatesCanonical,
+      instantiatesUri: MedNotRequests.instantiatesUri,
+      courseOfTherapyType: MedNotRequests.courseOfTherapyType,
+      dosageInstruction: MedNotRequests.dosageInstruction
+    }
+
+// Combined SDE for all Medication Requests (both regular and negation)
+define "SDE Medication Request":
+  "SDE Medication Request Base" union "SDE Medication Not Requested"
 
 
 // Helper function to get Medication from reference (like NHSNHypoglycemia)
@@ -559,9 +595,8 @@ define "SDE Procedure":
         bodySite: Procedures.bodySite
     }
 
-// ServiceRequest SDE
-
-define "SDE Service Request":
+// ServiceRequest SDE - regular requests (doNotPerform is false or absent)
+define "SDE Service Request Base":
   [ServiceRequest] ServiceRequests
     where exists(
       "Initial Population" IP
@@ -579,7 +614,7 @@ define "SDE Service Request":
       intent: ServiceRequests.intent,
       category: ServiceRequests.category,
       priority: ServiceRequests.priority,
-      doNotPerform: ServiceRequests.doNotPerform,
+      //doNotPerform: ServiceRequests.doNotPerform,
       code: ServiceRequests.code,
       orderDetail: ServiceRequests.orderDetail,
       quantity: ServiceRequests.quantity,
@@ -599,6 +634,50 @@ define "SDE Service Request":
       note: ServiceRequests.note,
       patientInstruction: ServiceRequests.patientInstruction
     }
+
+// ServiceNotRequested SDE - negation requests (doNotPerform is true)
+define "SDE Service Not Requested":
+  [ServiceNotRequested] ServiceNotReqs
+    where exists(
+      "Initial Population" IP
+        where ServiceNotReqs.authoredOn during IP.period
+    )
+    return {
+      id: ServiceNotReqs.id,
+      meta: ServiceNotReqs.meta,
+      instantiatesCanonical: ServiceNotReqs.instantiatesCanonical,
+      instantiatesUri: ServiceNotReqs.instantiatesUri,
+      basedOn: ServiceNotReqs.basedOn,
+      replaces: ServiceNotReqs.replaces,
+      requisition: ServiceNotReqs.requisition,
+      status: ServiceNotReqs.status,
+      intent: ServiceNotReqs.intent,
+      category: ServiceNotReqs.category,
+      priority: ServiceNotReqs.priority,
+      doNotPerform: ServiceNotReqs.doNotPerform,
+      code: ServiceNotReqs.code,
+      orderDetail: ServiceNotReqs.orderDetail,
+      quantity: ServiceNotReqs.quantity,
+      subject: ServiceNotReqs.subject,
+      encounter: ServiceNotReqs.encounter,
+      occurrence: ServiceNotReqs.occurrence,
+      asNeeded: ServiceNotReqs.asNeeded,
+      authoredOn: ServiceNotReqs.authoredOn,
+      requester: ServiceNotReqs.requester,
+      performerType: ServiceNotReqs.performerType,
+      performer: ServiceNotReqs.performer,
+      locationCode: ServiceNotReqs.locationCode,
+      reasonCode: ServiceNotReqs.reasonCode,
+      reasonReference: ServiceNotReqs.reasonReference,
+      insurance: ServiceNotReqs.insurance,
+      bodySite: ServiceNotReqs.bodySite,
+      note: ServiceNotReqs.note,
+      patientInstruction: ServiceNotReqs.patientInstruction
+    }
+
+// Combined SDE for all Service Requests (both regular and negation)
+define "SDE Service Request":
+  "SDE Service Request Base" union "SDE Service Not Requested"
 
 // Minimal patient SDE
 
@@ -630,7 +709,7 @@ define "SDE Minimal Patient":
 // SDE Specimen for QICore 6.0.0 / MADiE
 //Specimen SDE is temporarily disabled due to missing Specimen type 
 //in the QICore 6.0.0 modelinfo used by MADiE.
-define "SDE Specimen": {}
+//define "SDE Specimen": {}
 
 
 // ----------------------------------------------------------------------
