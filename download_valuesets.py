@@ -13,8 +13,13 @@ import json
 import os
 from typing import Dict, List
 
-# VSAC API Key
-VSAC_API_KEY = "08338881-309d-427a-baa0-a7e1b98f6cb6"
+# VSAC API Key - load from environment variable
+VSAC_API_KEY = os.environ.get("VSAC_API_KEY")
+
+if not VSAC_API_KEY:
+    print("ERROR: VSAC_API_KEY environment variable is not set.")
+    print("Please set it using: set VSAC_API_KEY=your-api-key")
+    sys.exit(1)
 
 # Value sets needed
 VALUE_SETS = {

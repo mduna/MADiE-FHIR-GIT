@@ -1,6 +1,15 @@
 # Zip files
 *.zip
 
+# Environment variables (contains secrets)
+.env
+
+# Local documentation (not for GitHub)
+local-docs/
+
+# Test cases (not for GitHub)
+ACHMeasureMing-v0.0.000-FHIR-TestCases/
+
 # Python
 __pycache__/
 *.py[cod]

@@ -12,7 +12,9 @@
       "Bash(cat:*)",
       "Bash(powershell -Command:*)",
       "WebFetch(domain:packages2.fhir.org)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(ls:*)",
+      "Bash(move:*)"
     ],
     "deny": [],
     "ask": []
